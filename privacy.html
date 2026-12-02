@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy – ContextDock</title>
+    <meta name="description" content="ContextDock stores your cards only in your browser. Read exactly what the extension does and does not do with data." />
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="wrap nav">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" />ContextDock</a>
+    </header>
+
+    <main class="wrap legal">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: 2 December 2026</p>
+
+      <p>
+        ContextDock is a browser extension that lets you save text “cards” (prompts, rules, project notes) and insert them
+        into AI chat websites. It is built to work without an account and without a server of our own. This page explains
+        exactly what data the extension handles.
+      </p>
+
+      <h2>Summary</h2>
+      <ul>
+        <li>Your cards, folders and settings are stored <strong>only in your browser</strong> (<code>chrome.storage.local</code>). We never receive them.</li>
+        <li>We do not use analytics, tracking, advertising or cookies.</li>
+        <li>We do not read, store or transmit your AI conversations.</li>
+        <li>The only network request the extension makes is to check a <strong>Pro license key</strong> with Polar, if you enter one.</li>
+      </ul>
+
+      <h2>Data stored on your device</h2>
+      <table>
+        <tr><th>Data</th><th>Purpose</th></tr>
+        <tr><td>Your cards and folders</td><td>The content you create, shown in the side panel.</td></tr>
+        <tr><td>Settings</td><td>For example whether the “/” picker is on.</td></tr>
+        <tr><td>Remembered template answers</td><td>Short values you typed into fill-in fields (such as a language or tone), so they are pre-filled next time. Long text is never remembered.</td></tr>
+        <tr><td>License information</td><td>Your license key, a masked version of it, the device activation id and the time it was last checked.</td></tr>
+      </table>
+      <p>This data stays in your browser profile. Uninstalling the extension deletes it. You can export it at any time with the backup feature (Pro).</p>
+
+      <h2>How the extension interacts with web pages</h2>
+      <ul>
+        <li>
+          <strong>On supported AI chat sites</strong> (ChatGPT, Claude, Gemini, DeepSeek, Perplexity, Microsoft Copilot, Grok, Le Chat, Poe)
+          the extension writes a card into the chat box when you click it or choose it with “/”. To make the “/” picker work, it checks the
+          text you are typing in the chat box for a “/” command. It does not read or keep the conversation.
+        </li>
+        <li>
+          <strong>Selected text:</strong> on those sites, the last text you selected on the page is kept in the page’s memory only, so it can
+          fill a <code>{{selection}}</code> field if you use one. It is not stored and not sent anywhere.
+        </li>
+        <li>
+          <strong>Right-click “Save selection to ContextDock”:</strong> when you choose this menu item on any page, the selected text is saved
+          as a new card in your browser.
+        </li>
+      </ul>
+
+      <h2>License checks (Pro only)</h2>
+      <p>
+        Pro is sold and its license keys are issued by <a href="https://polar.sh" rel="noopener">Polar</a>, which acts as merchant of record. When you activate Pro, and about every three days afterwards, the extension sends the following to Polar’s
+        license API (<code>api.polar.sh</code>):
+      </p>
+      <ul>
+        <li>your license key,</li>
+        <li>ContextDock’s organization id at Polar,</li>
+        <li>a generic device label (“ContextDock (Chrome)” or “ContextDock (Edge)”) and the device activation id.</li>
+      </ul>
+      <p>
+        No cards or other content are included. Payment details, your name and email address are collected by Polar during checkout and are
+        governed by <a href="https://polar.sh/legal/privacy-policy" rel="noopener">Polar’s privacy policy</a>. Polar shares order information (such as your
+        email and purchase) with us so we can provide support.
+      </p>
+
+      <h2>Permissions</h2>
+      <table>
+        <tr><th>Permission</th><th>Why it is needed</th></tr>
+        <tr><td>storage</td><td>Save your cards and settings in your browser.</td></tr>
+        <tr><td>sidePanel</td><td>Show the ContextDock panel.</td></tr>
+        <tr><td>contextMenus</td><td>The right-click “Save selection to ContextDock” menu.</td></tr>
+        <tr><td>activeTab, scripting</td><td>Read the text you selected when you use the right-click menu, and reconnect to AI chat tabs that were already open when the extension was installed or updated.</td></tr>
+        <tr><td>clipboardWrite</td><td>The “Copy” action, and the fallback when a site isn’t supported.</td></tr>
+        <tr><td>Access to the AI chat sites listed above</td><td>Insert cards into the chat box and run the “/” picker. No other sites are accessed automatically.</td></tr>
+      </table>
+
+      <h2>Children</h2>
+      <p>ContextDock is not directed at children under 13 and does not knowingly collect any personal information from them.</p>
+
+      <h2>Changes</h2>
+      <p>If this policy changes, we will update this page and its effective date. Significant changes will be mentioned in the extension’s release notes.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="mailto:omnissc.info@gmail.com">omnissc.info@gmail.com</a></p>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 ContextDock</span>
+        <div class="links"><a href="./">Home</a><a href="mailto:omnissc.info@gmail.com">Contact</a></div>
+      </div>
+    </footer>
+  </body>
+</html>
