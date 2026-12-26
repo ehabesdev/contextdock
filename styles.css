@@ -112,6 +112,12 @@ footer a { color: var(--muted); }
 .legal th, .legal td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
 .legal th { background: var(--bg-soft); }
 
+/* uninstall survey */
+.survey { display: grid; gap: 12px; justify-items: start; margin: 24px 0; }
+.survey label { cursor: pointer; }
+.survey textarea { width: 100%; font: inherit; color: var(--text); background: var(--bg-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.survey .btn { cursor: pointer; font-family: inherit; }
+
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding-top: 16px; }
   .shot { margin: 0 auto; }

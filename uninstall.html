@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>ContextDock – Why did you remove it?</title>
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="wrap nav">
+      <a class="brand" href="./"><img src="assets/icon.png" alt="" />ContextDock</a>
+    </header>
+
+    <main class="wrap legal">
+      <h1 data-t="title">ContextDock was removed</h1>
+      <p data-t="intro">Would you tell us why? It’s one question, and it decides what we fix next.</p>
+      <form id="survey" class="survey">
+        <label><input type="radio" name="reason" value="Not useful for me" required /> <span data-t="r1">It wasn’t useful for me</span></label>
+        <label><input type="radio" name="reason" value="Did not work" /> <span data-t="r2">It didn’t work on the site I use</span></label>
+        <label><input type="radio" name="reason" value="Hard to use" /> <span data-t="r3">I couldn’t work out how to use it</span></label>
+        <label><input type="radio" name="reason" value="Free plan too small" /> <span data-t="r4">The free plan was too small</span></label>
+        <label><input type="radio" name="reason" value="Use something else" /> <span data-t="r5">I use something else</span></label>
+        <label><input type="radio" name="reason" value="Other" /> <span data-t="r6">Something else</span></label>
+        <textarea id="details" rows="3" maxlength="1000" aria-label="Details" placeholder="Anything to add? (optional)"></textarea>
+        <button class="btn btn-primary" type="submit" data-t="send">Send by email</button>
+      </form>
+      <p class="note">
+        <span data-t="how">This opens a message in your email app; nothing is sent until you send it. You can also write to</span>
+        <a href="mailto:omnissc.info@gmail.com">omnissc.info@gmail.com</a>.
+      </p>
+      <p class="note" data-t="backup">Coming back? If you saved a backup file, you can import it after installing ContextDock again.</p>
+    </main>
+
+    <script>
+      const TR = {
+        title: 'ContextDock kaldırıldı',
+        intro: 'Nedenini söyler misin? Tek soru; neyi düzelteceğimize buna göre karar veriyoruz.',
+        r1: 'İşime yaramadı',
+        r2: 'Kullandığım sitede çalışmadı',
+        r3: 'Nasıl kullanıldığını çözemedim',
+        r4: 'Ücretsiz sürüm yetmedi',
+        r5: 'Başka bir araç kullanıyorum',
+        r6: 'Başka bir neden',
+        send: 'E-posta ile gönder',
+        how: 'E-posta uygulamanda bir mesaj açılır; sen göndermeden hiçbir şey gitmez. Doğrudan da yazabilirsin:',
+        backup: 'Geri mi döneceksin? Yedek dosyan varsa ContextDock’u yeniden kurunca içe aktarabilirsin.',
+      };
+      const details = document.getElementById('details');
+      if (navigator.language.toLowerCase().startsWith('tr')) {
+        document.documentElement.lang = 'tr';
+        document.title = 'ContextDock – Neden kaldırdın?';
+        for (const el of document.querySelectorAll('[data-t]')) el.textContent = TR[el.dataset.t];
+        details.placeholder = 'Eklemek istediğin bir şey var mı? (isteğe bağlı)';
+        details.setAttribute('aria-label', 'Ayrıntı');
+      }
+      document.getElementById('survey').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const reason = new FormData(e.target).get('reason');
+        const body = `${reason}\n\n${details.value.trim()}`.trim();
+        location.href =
+          'mailto:omnissc.info@gmail.com?subject=' +
+          encodeURIComponent(`ContextDock removed: ${reason}`) +
+          '&body=' +
+          encodeURIComponent(body);
+      });
+    </script>
+  </body>
+</html>

@@ -15,7 +15,7 @@
 
     <main class="wrap legal">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective date: 2 December 2026</p>
+      <p class="meta">Effective date: 26 December 2026</p>
 
       <p>
         ContextDock is a browser extension that lets you save text “cards” (prompts, rules, project notes) and insert them
@@ -29,6 +29,7 @@
         <li>We do not use analytics, tracking, advertising or cookies.</li>
         <li>We do not read, store or transmit your AI conversations.</li>
         <li>The only network request the extension makes is to check a <strong>Pro license key</strong> with Polar, if you enter one.</li>
+        <li>If you uninstall ContextDock, your browser opens a short feedback page on our website. Nothing is sent unless you choose to send it.</li>
       </ul>
 
       <h2>Data stored on your device</h2>
@@ -36,10 +37,11 @@
         <tr><th>Data</th><th>Purpose</th></tr>
         <tr><td>Your cards and folders</td><td>The content you create, shown in the side panel.</td></tr>
         <tr><td>Settings</td><td>For example whether the “/” picker is on.</td></tr>
+        <tr><td>Hints</td><td>Whether you have seen the welcome screen and tips, how many cards you pasted before the first tip (up to 3), and when you last saved a backup.</td></tr>
         <tr><td>Remembered template answers</td><td>Short values you typed into fill-in fields (such as a language or tone), so they are pre-filled next time. Long text is never remembered.</td></tr>
         <tr><td>License information</td><td>Your license key, a masked version of it, the device activation id and the time it was last checked.</td></tr>
       </table>
-      <p>This data stays in your browser profile. Uninstalling the extension deletes it. You can export it at any time with the backup feature (Pro).</p>
+      <p>This data stays in your browser profile. Uninstalling the extension deletes it. You can export it at any time with the backup feature.</p>
 
       <h2>How the extension interacts with web pages</h2>
       <ul>
@@ -47,6 +49,10 @@
           <strong>On supported AI chat sites</strong> (ChatGPT, Claude, Gemini, DeepSeek, Perplexity, Microsoft Copilot, Grok, Le Chat, Poe)
           the extension writes a card into the chat box when you click it or choose it with “/”. To make the “/” picker work, it checks the
           text you are typing in the chat box for a “/” command. It does not read or keep the conversation.
+        </li>
+        <li>
+          <strong>“Save chat box text as a card”:</strong> when you click this button, the text you have written in the chat box is read once and
+          opened in the card editor. It is stored only if you save the card.
         </li>
         <li>
           <strong>Selected text:</strong> on those sites, the last text you selected on the page is kept in the page’s memory only, so it can
@@ -57,6 +63,13 @@
           as a new card in your browser.
         </li>
       </ul>
+
+      <h2>Sharing a folder and uninstalling</h2>
+      <p>
+        “Share as a file” saves the cards of one folder as a file on your device; you decide whom to give it to. When you uninstall ContextDock,
+        your browser opens our feedback page, which is hosted on GitHub Pages. The address contains no information about you or your cards. If you answer,
+        the page prepares an email that you can review and send yourself.
+      </p>
 
       <h2>License checks (Pro only)</h2>
       <p>
@@ -82,7 +95,7 @@
         <tr><td>contextMenus</td><td>The right-click “Save selection to ContextDock” menu.</td></tr>
         <tr><td>activeTab, scripting</td><td>Read the text you selected when you use the right-click menu, and reconnect to AI chat tabs that were already open when the extension was installed or updated.</td></tr>
         <tr><td>clipboardWrite</td><td>The “Copy” action, and the fallback when a site isn’t supported.</td></tr>
-        <tr><td>Access to the AI chat sites listed above</td><td>Insert cards into the chat box and run the “/” picker. No other sites are accessed automatically.</td></tr>
+        <tr><td>Access to the AI chat sites listed above</td><td>Insert cards into the chat box, run the “/” picker, and read the chat box text when you choose to save it as a card. No other sites are accessed automatically.</td></tr>
       </table>
 
       <h2>Children</h2>
